@@ -398,6 +398,9 @@ function ev(s,W){const PSTW=0.6;const b=s.b,pst=W.pst,agg=W.agg,ksw=W.ks;let sc=
   if(t==1){const f=q&7,r=q>>4;if(p=='P'){WC[f]++;if(r>WMAX[f])WMAX[f]=r}else{BC[f]++;if(r<BMIN[f])BMIN[f]=r}}else if(t==6){if(p=='K')wk=q;else bk=q}else{np+=VL[p];if(t==3){if(p=='B')wb++;else bb++}}}
  const eg=np<2600;
  for(let i=0;i<n;i++){const q=LQ[i],p=b[q],t=PT[p],w=p<'a',r=q>>4,f=q&7,dr_=r>3.5?r-3.5:3.5-r,df_=f>3.5?f-3.5:3.5-f,c=3.5-(dr_>df_?dr_:df_);let v=VL[p];{const ix=w?r*8+f:(7-r)*8+f,ph=Math.max(0,Math.min(24,Math.round(np*24/7800)));v+=PSTW*(PMG[t][ix]*ph+PEG[t][ix]*(24-ph))/24}
+  if(t==2){let mc=0;for(const d of N_){const x=q+d;if(!(x&0x88)&&!(b[x]&&isW(b[x])===w))mc++}v+=mc*4}
+  else if(t==3){let mc=0;for(const d of B_){let x=q+d;while(!(x&0x88)){if(b[x]){if(isW(b[x])!==w)mc++;break}mc++;x+=d}}v+=mc*4}
+  else if(t==4&&((w&&r==1)||(!w&&r==6)))v+=20;
   if(t==2||t==3)v+=c*10*pst;
   else if(t==1){const a=w?6-r:r-1,own=w?WC:BC;v+=a*6*pst+c*3;if(own[f]>1)v-=8;if((f==0||!own[f-1])&&(f==7||!own[f+1]))v-=12;
    let pass=true;for(let g=f>0?f-1:0,ge=f<7?f+1:7;g<=ge;g++){if(w?BMIN[g]<r:WMAX[g]>r){pass=false;break}}if(pass)v+=PB[a]*(eg?1.6:1)}
